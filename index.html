@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow" data-publish>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Эвакуатор с манипулятором и экскаватор-погрузчик — перевезём, поднимем, выкопаем</title>
+<meta name="description" content="Эвакуация авто, перевозка спецтехники и грузов манипулятором, копка и погрузка экскаватором-погрузчиком. Частный владелец — сам на машине, сам отвечаю.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --concrete:#F2F0EC;
+    --concrete-2:#E7E3DC;
+    --concrete-3:#D8D2C8;
+    --ink:#1C1C1A;
+    --ink-2:#3A3833;
+    --ink-soft:#5E5A52;
+    --rust:#C86A3C;
+    --rust-dark:#A8522A;
+    --line:#CFC8BC;
+    --radius:6px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PT Sans", "Segoe UI", Arial, sans-serif;
+    font-size:18px;
+    line-height:1.55;
+    color:var(--ink);
+    background:var(--concrete);
+    -webkit-font-smoothing:antialiased;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.19 0 0 0 0 0.17 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3,.display,.btn,.badge,.num{
+    font-family:"Oswald", "Arial Narrow", Arial, sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.01em;
+    line-height:1.05;
+    margin:0;
+  }
+  .wrap{width:min(1160px, 100% - 40px);margin-inline:auto}
+
+  /* ---------- Верхняя кромка ---------- */
+  .topbar{
+    background:var(--ink);
+    color:var(--concrete);
+    font-family:"Oswald","Arial Narrow",Arial,sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    font-size:13px;
+  }
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px;padding-block:6px}
+  .topbar .rust{color:var(--rust)}
+  .topbar a{text-decoration:none;white-space:nowrap}
+  .topbar .tel{font-size:15px;letter-spacing:.03em}
+  @media (max-width:720px){
+    .topbar .who{display:none}
+    .topbar .wrap{justify-content:center}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero .wrap{
+    display:grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap:48px;
+    align-items:end;
+    padding-block:64px 56px;
+    position:relative;
+  }
+  .kicker{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:"Oswald","Arial Narrow",Arial,sans-serif;
+    text-transform:uppercase;letter-spacing:.12em;font-size:13px;
+    color:var(--ink-soft);margin-bottom:22px;
+  }
+  .kicker::before{content:"";width:28px;height:2px;background:var(--rust)}
+  h1{
+    font-weight:700;
+    font-size:clamp(38px, 5.4vw, 76px);
+    letter-spacing:-.005em;
+  }
+  h1 .rust{color:var(--rust)}
+  .hero .sub{
+    margin-top:26px;
+    font-size:clamp(18px, 1.5vw, 21px);
+    max-width:34em;
+    color:var(--ink-2);
+  }
+  .hero .sub b{font-weight:700}
+  .hero-art{margin:0;align-self:center;position:relative}
+  .hero-art img{width:100%;height:auto;border-radius:var(--radius);filter:contrast(1.02)}
+  .hero-art figcaption{
+    margin-top:10px;font-size:13px;color:var(--ink-soft);font-style:italic;
+  }
+
+  .cta{
+    display:inline-flex;align-items:center;gap:14px;
+    background:var(--rust);color:#fff;text-decoration:none;
+    font-family:"Oswald","Arial Narrow",Arial,sans-serif;
+    font-weight:600;text-transform:uppercase;letter-spacing:.06em;
+    font-size:clamp(20px,2vw,26px);
+    padding:18px 30px;border-radius:var(--radius);
+    border:2px solid var(--rust);
+    transition:background .15s ease, transform .15s ease;
+    box-shadow:0 10px 0 -4px rgba(28,28,26,.18);
+  }
+  .cta:hover{background:var(--rust-dark);border-color:var(--rust-dark);transform:translateY(-1px)}
+  .cta:active{transform:translateY(1px)}
+  .cta svg{flex:none}
+  .hero-cta{margin-top:34px}
+  .cta-note{margin-top:14px;font-size:15px;color:var(--ink-soft);max-width:30em}
+  .cta-note a{color:var(--ink);border-bottom:1px solid var(--line)}
+
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;gap:36px;padding-block:40px 40px}
+    .hero-art{order:-1}
+  }
+
+  /* ---------- Секции ---------- */
+  section{padding-block:76px}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:40px}
+  .num{
+    font-weight:600;font-size:15px;letter-spacing:.14em;color:var(--rust);
+    padding-top:14px;
+    flex:none;
+  }
+  h2{font-weight:600;font-size:clamp(30px, 3.6vw, 52px)}
+
+  /* Услуги */
+  .services{background:var(--concrete-2);border-block:1px solid var(--line)}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .svc{
+    background:var(--concrete);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 26px 24px;
+    display:flex;flex-direction:column;
+    position:relative;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .svc:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(28,28,26,.45)}
+  .svc .icon{width:74px;height:74px;margin-bottom:18px;color:var(--ink)}
+  .svc .icon .accent{stroke:var(--rust)}
+  .svc h3{font-weight:600;font-size:27px;margin-bottom:12px}
+  .svc p{margin:0;color:var(--ink-2)}
+  .svc .tail{
+    margin-top:auto;padding-top:20px;font-size:15px;color:var(--ink-soft);
+    border-top:1px dashed var(--line);margin-top:22px;
+  }
+  .svc p + .tail{margin-top:22px}
+  .svc-photo{margin:-6px -26px 20px;border-bottom:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0;overflow:hidden;aspect-ratio:16/10;background:var(--concrete-3)}
+  .svc-photo img{width:100%;height:100%;object-fit:cover}
+  @media (max-width:960px){.svc-grid{grid-template-columns:1fr}}
+  @media (min-width:961px) and (max-width:1100px){.svc-grid{gap:14px}.svc{padding:22px}}
+
+  /* Цены */
+  .prices{position:relative}
+  .price-list{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ink);border-radius:var(--radius);overflow:hidden;background:var(--concrete)}
+  .price{
+    padding:28px 26px 30px;
+    border-right:1px solid var(--line);
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .price:last-child{border-right:0}
+  .price .name{
+    font-family:"Oswald","Arial Narrow",Arial,sans-serif;text-transform:uppercase;
+    letter-spacing:.05em;font-size:17px;color:var(--ink-2);
+  }
+  .price .val{
+    font-family:"Oswald","Arial Narrow",Arial,sans-serif;font-weight:600;text-transform:uppercase;
+    font-size:clamp(30px,3vw,44px);line-height:1;color:var(--rust);
+  }
+  .price .val small{font-size:.5em;color:var(--ink);letter-spacing:.04em}
+  .price p{margin:0;font-size:15px;color:var(--ink-soft)}
+  .price-note{
+    margin-top:26px;max-width:58em;font-size:clamp(18px,1.6vw,21px);color:var(--ink-2);
+  }
+  .price-note b{font-weight:700;color:var(--ink)}
+  .price-note .rust{color:var(--rust);font-weight:700}
+  @media (max-width:860px){
+    .price-list{grid-template-columns:1fr}
+    .price{border-right:0;border-bottom:1px solid var(--line)}
+    .price:last-child{border-bottom:0}
+  }
+
+  /* Почему я */
+  .why{background:var(--ink);color:var(--concrete)}
+  .why .num{color:var(--rust)}
+  .why h2{color:var(--concrete)}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:8px;border-top:1px solid rgba(242,240,236,.25)}
+  .fact{padding:26px 26px 8px 0;border-right:1px solid rgba(242,240,236,.25);padding-right:26px}
+  .fact:last-child{border-right:0}
+  .fact .n{font-family:"Oswald","Arial Narrow",Arial,sans-serif;font-weight:500;color:var(--rust);font-size:15px;letter-spacing:.12em;margin-bottom:12px}
+  .fact b{display:block;font-family:"Oswald","Arial Narrow",Arial,sans-serif;font-weight:600;text-transform:uppercase;font-size:22px;line-height:1.12;letter-spacing:.02em;margin-bottom:10px;color:var(--concrete)}
+  .fact p{margin:0;color:#CFC8BC;font-size:16px}
+  @media (max-width:960px){.facts{grid-template-columns:1fr 1fr}.fact{border-bottom:1px solid rgba(242,240,236,.25);padding-bottom:24px}}
+  @media (max-width:560px){.facts{grid-template-columns:1fr}.fact{border-right:0}}
+
+  /* Как работаем */
+  .steps-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:step}
+  .steps li{
+    counter-increment:step;
+    display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:start;
+    padding:22px 0;border-bottom:1px solid var(--line);
+  }
+  .steps li:first-child{border-top:1px solid var(--line)}
+  .steps li::before{
+    content:counter(step, decimal-leading-zero);
+    font-family:"Oswald","Arial Narrow",Arial,sans-serif;font-weight:600;font-size:34px;line-height:1;color:var(--rust);
+  }
+  .steps b{display:block;font-family:"Oswald","Arial Narrow",Arial,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.04em;font-size:21px;margin-bottom:4px}
+  .steps span{color:var(--ink-soft);font-size:16px}
+  .steps-art{margin:0;position:sticky;top:24px}
+  .steps-art img{width:100%;border-radius:var(--radius);border:1px solid var(--line)}
+  .steps-art figcaption{margin-top:12px;font-size:15px;color:var(--ink-soft);font-style:italic}
+  @media (max-width:860px){.steps-wrap{grid-template-columns:1fr;gap:32px}.steps-art{position:static;order:-1}}
+
+  /* FAQ */
+  .faq{background:var(--concrete-2);border-block:1px solid var(--line)}
+  .faq-list{border-top:1px solid var(--ink)}
+  details{border-bottom:1px solid var(--line)}
+  summary{
+    list-style:none;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;gap:24px;
+    padding:24px 0;
+    font-family:"Oswald","Arial Narrow",Arial,sans-serif;font-weight:500;
+    text-transform:uppercase;letter-spacing:.02em;
+    font-size:clamp(19px,2vw,26px);
+    transition:color .15s ease;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary:hover{color:var(--rust)}
+  summary .plus{
+    flex:none;width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;
+    position:relative;
+  }
+  summary .plus::before,summary .plus::after{
+    content:"";position:absolute;left:50%;top:50%;background:var(--ink);
+    transform:translate(-50%,-50%);
+  }
+  summary .plus::before{width:14px;height:2px}
+  summary .plus::after{width:2px;height:14px;transition:opacity .15s ease}
+  details[open] .plus{background:var(--rust);border-color:var(--rust)}
+  details[open] .plus::before{background:#fff}
+  details[open] .plus::after{opacity:0}
+  details[open] summary{color:var(--rust)}
+  details .answer{padding:0 60px 26px 0;max-width:62em;color:var(--ink-2);font-size:18px}
+  @media (max-width:640px){details .answer{padding-right:0}}
+
+  /* Контакты */
+  .contact{padding-block:84px 72px;text-align:left}
+  .contact .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .contact h2{font-size:clamp(34px,4.4vw,66px)}
+  .contact .lead{margin-top:20px;font-size:clamp(18px,1.6vw,21px);color:var(--ink-2);max-width:30em}
+  .contact .cta{margin-top:34px}
+  .contact small{display:block;margin-top:14px;color:var(--ink-soft);font-size:15px}
+  .contact-card{
+    background:var(--concrete-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 30px 26px;
+  }
+  .contact-card .label{font-family:"Oswald","Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var(--ink-soft)}
+  .contact-card .tel{
+    display:inline-block;margin-top:6px;
+    font-family:"Oswald","Arial Narrow",Arial,sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,44px);
+    text-decoration:none;letter-spacing:.02em;white-space:nowrap;
+  }
+  .contact-card .tel:hover{color:var(--rust)}
+  .contact-card p{margin:16px 0 0;color:var(--ink-soft);font-size:16px}
+  @media (max-width:860px){.contact .wrap{grid-template-columns:1fr;gap:32px}}
+
+  /* Подвал */
+  footer{border-top:1px solid var(--line);padding-block:26px;font-size:13px;color:var(--ink-soft)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* Липкая кнопка на телефоне */
+  .sticky-call{
+    display:none;position:fixed;left:16px;right:16px;bottom:14px;z-index:50;
+    justify-content:center;align-items:center;gap:10px;
+    background:var(--rust);color:#fff;text-decoration:none;
+    font-family:"Oswald","Arial Narrow",Arial,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.06em;
+    font-size:20px;padding:15px 20px;border-radius:var(--radius);
+    box-shadow:0 12px 28px -10px rgba(28,28,26,.55);
+  }
+  @media (max-width:720px){
+    .sticky-call{display:flex}
+    body{padding-bottom:76px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="who">Частный владелец <span class="rust">—</span> сам на машине, сам отвечаю</span>
+    <a class="tel" href="tel:+79000000000">+7 900 000-00-00</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Эвакуация · манипулятор · экскаватор-погрузчик</div>
+      <h1>Перевезём, <span class="rust">поднимем</span>, выкопаем</h1>
+      <p class="sub">Эвакуатор с манипулятором и экскаватор-погрузчик. <b>Частный владелец:</b> сам на машине, сам отвечаю. Позвоните — скажу, доеду или нет, и сколько это примерно выйдет.</p>
+      <p class="hero-cta" style="margin-bottom:0">
+        <a class="cta" href="tel:+79000000000">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Позвонить
+        </a>
+      </p>
+      <p class="cta-note">Если не дозвонились — напишите в Авито, отвечаю там же.</p>
+    </div>
+    <figure class="hero-art">
+      <img src="assets/hero.jpg" alt="Эвакуатор с манипулятором поднимает легковую машину" width="1280" height="720">
+      <figcaption>Иллюстрация-заглушка: фото техники пришлём с места работы.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">01</span><h2>Что делаю</h2></div>
+    <div class="svc-grid">
+
+      <article class="svc">
+        <div class="svc-photo"><img src="assets/hero.jpg" alt="Эвакуация автомобиля" width="1280" height="720"></div>
+        <svg class="icon" viewBox="0 0 74 74" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <!-- платформа с машиной и тросом -->
+          <path d="M6 50h44l8-12h10v12h2"/>
+          <path d="M6 50v8h6M50 58h10M18 58h8"/>
+          <circle cx="16" cy="60" r="5" class="accent"/><circle cx="52" cy="60" r="5" class="accent"/>
+          <path d="M12 50 22 40h14l6 10" />
+          <path d="M24 40v-6h8v6" />
+          <path d="M44 30 36 22" class="accent"/><path d="M39 21l6 6" />
+        </svg>
+        <h3>Эвакуация авто</h3>
+        <p>Заберу с дороги, из двора, из кювета. Манипулятор: поднял, поставил на платформу — не тянул лебёдкой по асфальту.</p>
+        <p class="tail">Скажете по телефону, откуда и куда, — назову порядок цены до выезда.</p>
+      </article>
+
+      <article class="svc">
+        <div class="svc-photo"><img src="assets/manipulator.jpg" alt="Перевозка спецтехники манипулятором" width="1280" height="720"></div>
+        <svg class="icon" viewBox="0 0 74 74" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <!-- стрела манипулятора -->
+          <path d="M8 56h56"/>
+          <path d="M12 56V38h20l14-12 14 8"/>
+          <path d="M46 26 46 46" class="accent"/>
+          <path d="M46 46h6v8h-6z"/>
+          <path d="M18 38v-8h6"/>
+          <path d="M54 34l-6-6"/>
+        </svg>
+        <h3>Манипулятор</h3>
+        <p>Перевозка спецтехники и грузов: экскаватор, погрузчик, стройматериалы, бытовка — что грузится стрелой и не разваливается в кузове.</p>
+        <p class="tail">Габариты и вес говорите по телефону — скажу, входит или нет.</p>
+      </article>
+
+      <article class="svc">
+        <div class="svc-photo"><img src="assets/ekskavator.jpg" alt="Копка траншеи экскаватором-погрузчиком" width="1280" height="720"></div>
+        <svg class="icon" viewBox="0 0 74 74" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <!-- ковш экскаватора и грунт -->
+          <path d="M10 58h54"/>
+          <path d="M22 58V34h18l12-10"/>
+          <path d="M52 24c8 4 10 14 6 22" class="accent"/>
+          <path d="M58 46c-8 2-14 0-18-4l-2 8h18z"/>
+          <path d="M18 58a2 2 0 1 0 4 0 2 2 0 0 0-4 0zM46 58a2 2 0 1 0 4 0 2 2 0 0 0-4 0z"/>
+        </svg>
+        <h3>Копка и погрузка</h3>
+        <p>Экскаватор-погрузчик: котлован, траншея, планировка участка, погрузка мусора и грунта.</p>
+        <p class="tail">Скажете, что копать и какой грунт, — скажу, сколько смен и что выйдет.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="prices" id="prices">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><h2>Сколько стоит</h2></div>
+    <div class="price-list">
+      <div class="price">
+        <div class="name">Эвакуация</div>
+        <div class="val">От</div>
+        <p>Зависит от километража и подъезда. Точнее — по телефону.</p>
+      </div>
+      <div class="price">
+        <div class="name">Манипулятор</div>
+        <div class="val">По запросу</div>
+        <p>Вес, габариты, стрела, подъезд. Назову до выезда.</p>
+      </div>
+      <div class="price">
+        <div class="name">Копка / погрузка</div>
+        <div class="val">По запросу</div>
+        <p>Объём, грунт, смена. Назову до выезда.</p>
+      </div>
+    </div>
+    <p class="price-note">Не называю цену вслепую: она зависит от <span class="rust">километра</span>, <span class="rust">стрелы</span> и <span class="rust">грунта</span>, а не от «средней по рынку». Скажете, что везти или копать, — до выезда скажу, что выйдет. По телефону — за минуту, в Авито — как увидел сообщение.</p>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">03</span><h2>Почему я</h2></div>
+    <div class="facts">
+      <div class="fact">
+        <div class="n">01</div>
+        <b>Один владелец</b>
+        <p>Один человек на машине и на звонке. Не диспетчер и не «менеджер по заявкам»: кто поднял трубку, тот и приедет.</p>
+      </div>
+      <div class="fact">
+        <div class="n">02</div>
+        <b>Две машины — одна голова</b>
+        <p>Эвакуатор с манипулятором и экскаватор-погрузчик. Перевозка и копка не «передаются по цепочке» — один отвечает за стрелу, кузов и ковш.</p>
+      </div>
+      <div class="fact">
+        <div class="n">03</div>
+        <b>Цена — до выезда</b>
+        <p>Не «самая низкая», а честная: когда выезжаешь, ты уже знаешь порядок цены, а не сочиняешь на месте.</p>
+      </div>
+      <div class="fact">
+        <div class="n">04</div>
+        <b>Не моя задача — скажу</b>
+        <p>Если не возьмусь — скажу по телефону сразу: не приеду и не разведу руками.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">04</span><h2>Как работаем</h2></div>
+    <div class="steps-wrap">
+      <ol class="steps">
+        <li><div><b>Звонок или сообщение в Авито</b><span>Что везти или копать, откуда и куда.</span></div></li>
+        <li><div><b>Называю порядок цены</b><span>Сразу говорю, доеду или нет.</span></div></li>
+        <li><div><b>Согласуем день и час</b><span>Если подходим друг другу по задаче и цене.</span></div></li>
+        <li><div><b>Приезжаю и делаю</b><span>Показываю, что сделано — на месте.</span></div></li>
+        <li><div><b>Оплата по факту работы</b><span>После того, как всё сделано.</span></div></li>
+      </ol>
+      <figure class="steps-art">
+        <img src="assets/cabin.jpg" alt="Рука на телефоне в кабине грузовика" width="960" height="1280">
+        <figcaption>Кто поднял трубку — тот и приедет.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">05</span><h2>Частые вопросы</h2></div>
+    <div class="faq-list">
+      <details open>
+        <summary>Сколько стоит эвакуировать машину? <span class="plus" aria-hidden="true"></span></summary>
+        <div class="answer">Скажете, откуда и куда, — назову «от» до выезда. Без километра вслепую не говорю: цифра соврёт.</div>
+      </details>
+      <details>
+        <summary>Возьмёте груз больше платформы? <span class="plus" aria-hidden="true"></span></summary>
+        <div class="answer">Скажете вес и габариты — скажу, входит стрелой или нет. Если не входит — скажу по телефону, а не на месте.</div>
+      </details>
+      <details>
+        <summary>Копаете зимой, мёрзлый грунт? <span class="plus" aria-hidden="true"></span></summary>
+        <div class="answer">Скажете грунт и объём — скажу, сколько смен и что выйдет. «Любой грунт в любой мороз» не обещаю: не выдумываю.</div>
+      </details>
+      <details>
+        <summary>А если не дозвонюсь? <span class="plus" aria-hidden="true"></span></summary>
+        <div class="answer">Напишите в Авито: отвечаю там же, где висит объявление.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Свяжитесь напрямую</div>
+      <h2>Одна задача — один звонок</h2>
+      <p class="lead">Позвоните и скажите, что случилось: машина на дороге, груз надо переставить или копать участок. Отвечу, возьмусь ли, и назову порядок цены.</p>
+      <a class="cta" href="tel:+79000000000">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Позвонить
+      </a>
+      <small>Если не дозвонились — напишите в Авито, отвечаю там же.</small>
+    </div>
+    <div class="contact-card">
+      <div class="label">Телефон</div>
+      <a class="tel" href="tel:+79000000000">+7 900 000-00-00</a>
+      <p>Звонок — быстрее. Авито — если не дозвонились.<br>Частный владелец, без посредников.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Демо-лендинг для портфолио · телефон и цены — заглушка</span>
+    <span>Эвакуатор с манипулятором · экскаватор-погрузчик</span>
+  </div>
+</footer>
+
+<a class="sticky-call" href="tel:+79000000000">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  Позвонить
+</a>
+
+</body>
+</html>
